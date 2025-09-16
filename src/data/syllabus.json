@@ -1,0 +1,2447 @@
+{
+  "title": "Algorithm Visualization Syllabus",
+  "version": "1.0.0",
+  "generated_on": "2025-09-15",
+  "categories": [
+    {
+      "id": "sorting",
+      "title": "Sorting",
+      "algorithms": [
+        {
+          "id": "bubble_sort",
+          "name": "Bubble Sort",
+          "description": "Repeatedly swaps adjacent out-of-order elements until the array is sorted.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "array<number> (sorted asc by default)"
+          ],
+          "properties": {
+            "stable": true,
+            "in_place": true,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n)",
+            "average": "O(n^2)",
+            "worst": "O(n^2)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Represent array as vertical bars; highlight compared adjacent pair.",
+            "Animate swaps; show pass boundaries shrinking."
+          ],
+          "edge_cases": [
+            "Already sorted",
+            "Reverse sorted",
+            "Many duplicates"
+          ],
+          "tags": [
+            "comparison",
+            "educational"
+          ]
+        },
+        {
+          "id": "selection_sort",
+          "name": "Selection Sort",
+          "description": "Selects the minimum element and moves it to the front, repeating for the remainder.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "array<number>"
+          ],
+          "properties": {
+            "stable": false,
+            "in_place": true,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n^2)",
+            "average": "O(n^2)",
+            "worst": "O(n^2)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Highlight current min and scanning index.",
+            "Partition view: sorted prefix vs. unsorted suffix."
+          ],
+          "edge_cases": [
+            "All equal elements",
+            "Reverse sorted"
+          ],
+          "tags": [
+            "comparison"
+          ]
+        },
+        {
+          "id": "insertion_sort",
+          "name": "Insertion Sort",
+          "description": "Builds sorted prefix by inserting each element into its correct position.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "array<number>"
+          ],
+          "properties": {
+            "stable": true,
+            "in_place": true,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n)",
+            "average": "O(n^2)",
+            "worst": "O(n^2)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Pointer for key; shift larger elements right.",
+            "Show growing sorted prefix."
+          ],
+          "edge_cases": [
+            "Nearly sorted arrays",
+            "Large duplicates"
+          ],
+          "tags": [
+            "comparison",
+            "adaptive"
+          ]
+        },
+        {
+          "id": "shell_sort",
+          "name": "Shell Sort",
+          "description": "Gap-based insertion sorts; gaps decrease to 1.",
+          "inputs": [
+            "array<number>",
+            "gap_sequence=Ciura|Shell|Pratt"
+          ],
+          "outputs": [
+            "array<number>"
+          ],
+          "properties": {
+            "stable": false,
+            "in_place": true,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n log n) (depends on gaps)",
+            "average": "O(n^(3/2)) approx",
+            "worst": "O(n^2)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Show groups formed by gap; animate insertion per group."
+          ],
+          "edge_cases": [
+            "Different gap choices"
+          ],
+          "tags": [
+            "comparison"
+          ]
+        },
+        {
+          "id": "merge_sort",
+          "name": "Merge Sort",
+          "description": "Divide-and-conquer: splits array, sorts halves, merges.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "array<number>"
+          ],
+          "properties": {
+            "stable": true,
+            "in_place": false,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n log n)",
+            "average": "O(n log n)",
+            "worst": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Recursion tree; animate merge with two pointers.",
+            "Display auxiliary array use."
+          ],
+          "edge_cases": [
+            "Power-of-two length vs. not",
+            "Many duplicates"
+          ],
+          "tags": [
+            "comparison",
+            "divide_and_conquer"
+          ]
+        },
+        {
+          "id": "quick_sort",
+          "name": "Quick Sort",
+          "description": "Partition around a pivot and recursively sort partitions.",
+          "inputs": [
+            "array<number>",
+            "pivot_rule=first|last|median3|random",
+            "partition=Lomuto|Hoare"
+          ],
+          "outputs": [
+            "array<number>"
+          ],
+          "properties": {
+            "stable": false,
+            "in_place": true,
+            "deterministic": false
+          },
+          "complexity": {
+            "best": "O(n log n)",
+            "average": "O(n log n)",
+            "worst": "O(n^2)",
+            "space": "O(log n) expected"
+          },
+          "visualization_hints": [
+            "Color pivot; show partition pointers crossing.",
+            "Display recursive subarray bounds as call stack."
+          ],
+          "edge_cases": [
+            "Already sorted with bad pivot",
+            "All equal elements"
+          ],
+          "tags": [
+            "comparison",
+            "divide_and_conquer"
+          ]
+        },
+        {
+          "id": "heap_sort",
+          "name": "Heap Sort",
+          "description": "Build a heap then repeatedly extract max/min to sort.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "array<number>"
+          ],
+          "properties": {
+            "stable": false,
+            "in_place": true,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n log n)",
+            "average": "O(n log n)",
+            "worst": "O(n log n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Show array \u2194 heap tree mapping.",
+            "Animate sift-down during heapify and extraction."
+          ],
+          "edge_cases": [
+            "All equal elements"
+          ],
+          "tags": [
+            "comparison",
+            "heap"
+          ]
+        },
+        {
+          "id": "counting_sort",
+          "name": "Counting Sort",
+          "description": "Counts occurrences of keys in a small integer range and reconstructs the array.",
+          "inputs": [
+            "array<nonnegative_int>",
+            "k=max_key"
+          ],
+          "outputs": [
+            "array<nonnegative_int>"
+          ],
+          "properties": {
+            "stable": true,
+            "in_place": false,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n + k)",
+            "average": "O(n + k)",
+            "worst": "O(n + k)",
+            "space": "O(n + k)"
+          },
+          "visualization_hints": [
+            "Show frequency array then prefix sums.",
+            "Place elements into output by cumulative counts."
+          ],
+          "edge_cases": [
+            "Large k relative to n"
+          ],
+          "tags": [
+            "non_comparison",
+            "stable"
+          ]
+        },
+        {
+          "id": "radix_sort_lsd",
+          "name": "Radix Sort (LSD)",
+          "description": "Sort by least significant digit first using a stable subroutine (often counting sort).",
+          "inputs": [
+            "array<int>",
+            "base=10|2|256",
+            "digits"
+          ],
+          "outputs": [
+            "array<int>"
+          ],
+          "properties": {
+            "stable": true,
+            "in_place": false,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(d(n + b))",
+            "average": "O(d(n + b))",
+            "worst": "O(d(n + b))",
+            "space": "O(n + b)"
+          },
+          "visualization_hints": [
+            "Buckets per digit; animate passes from LSD\u2192MSD."
+          ],
+          "edge_cases": [
+            "Variable-length numbers",
+            "Negative numbers handling"
+          ],
+          "tags": [
+            "non_comparison",
+            "stable"
+          ]
+        },
+        {
+          "id": "bucket_sort",
+          "name": "Bucket Sort",
+          "description": "Distributes elements into buckets, sorts each, then concatenates.",
+          "inputs": [
+            "array<float in [0,1))",
+            "bucket_count"
+          ],
+          "outputs": [
+            "array<float>"
+          ],
+          "properties": {
+            "stable": "Depends on sub-sort",
+            "in_place": false,
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(n)",
+            "average": "O(n + n^2/b)",
+            "worst": "O(n^2)",
+            "space": "O(n + b)"
+          },
+          "visualization_hints": [
+            "Bins along number line; show intra-bucket sort."
+          ],
+          "edge_cases": [
+            "Highly skewed distributions"
+          ],
+          "tags": [
+            "non_comparison"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "searching",
+      "title": "Searching",
+      "algorithms": [
+        {
+          "id": "linear_search",
+          "name": "Linear Search",
+          "description": "Scan each element until the target is found.",
+          "inputs": [
+            "array<any>",
+            "target"
+          ],
+          "outputs": [
+            "index|-1"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "best": "O(1)",
+            "average": "O(n)",
+            "worst": "O(n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Moving highlight across array."
+          ],
+          "edge_cases": [
+            "Target at ends",
+            "Duplicates"
+          ],
+          "tags": []
+        },
+        {
+          "id": "binary_search",
+          "name": "Binary Search",
+          "description": "On a sorted array, repeatedly halve the search interval.",
+          "inputs": [
+            "array<ordered>",
+            "target"
+          ],
+          "outputs": [
+            "index|-1"
+          ],
+          "properties": {
+            "deterministic": true,
+            "requires_sorted_input": true
+          },
+          "complexity": {
+            "best": "O(1)",
+            "average": "O(log n)",
+            "worst": "O(log n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Low/Mid/High pointers; shaded discarded regions."
+          ],
+          "edge_cases": [
+            "Duplicates",
+            "Overflow-safe mid computation"
+          ],
+          "tags": []
+        },
+        {
+          "id": "interpolation_search",
+          "name": "Interpolation Search",
+          "description": "Estimates probe position based on value distribution in a sorted array.",
+          "inputs": [
+            "array<number sorted>",
+            "target"
+          ],
+          "outputs": [
+            "index|-1"
+          ],
+          "properties": {
+            "deterministic": true,
+            "requires_sorted_input": true
+          },
+          "complexity": {
+            "best": "O(log log n)",
+            "average": "O(log log n)",
+            "worst": "O(n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Show interpolation formula and probe position."
+          ],
+          "edge_cases": [
+            "Skewed distributions"
+          ],
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "stacks_queues_hashing",
+      "title": "Stacks, Queues, Hashing",
+      "algorithms": [
+        {
+          "id": "stack_ops",
+          "name": "Stack (Push/Pop/Peek)",
+          "description": "LIFO structure operations.",
+          "inputs": [
+            "capacity(optional)"
+          ],
+          "outputs": [
+            "stack state"
+          ],
+          "properties": {
+            "amortized": false
+          },
+          "complexity": {
+            "time_per_op": "O(1)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Array-based stack pointer; overflow/underflow demos."
+          ],
+          "edge_cases": [
+            "Empty pop",
+            "Full push"
+          ],
+          "tags": []
+        },
+        {
+          "id": "queue_ops",
+          "name": "Queue (Enqueue/Dequeue)",
+          "description": "FIFO structure operations.",
+          "inputs": [
+            "capacity(optional)"
+          ],
+          "outputs": [
+            "queue state"
+          ],
+          "properties": {
+            "amortized": false
+          },
+          "complexity": {
+            "time_per_op": "O(1)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Circular buffer head/tail wraparound."
+          ],
+          "edge_cases": [
+            "Empty dequeue",
+            "Full enqueue"
+          ],
+          "tags": []
+        },
+        {
+          "id": "hashing_chaining",
+          "name": "Hash Table (Chaining)",
+          "description": "Maps keys to buckets; collisions handled by lists.",
+          "inputs": [
+            "key_value_pairs",
+            "hash_function",
+            "bucket_count"
+          ],
+          "outputs": [
+            "table state"
+          ],
+          "properties": {
+            "amortized": true
+          },
+          "complexity": {
+            "avg": "O(1) per op",
+            "worst": "O(n) per op",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Buckets with linked lists; highlight collisions."
+          ],
+          "edge_cases": [
+            "Poor hash causing long chains"
+          ],
+          "tags": [
+            "hash"
+          ]
+        },
+        {
+          "id": "hashing_open_addressing",
+          "name": "Hash Table (Open Addressing)",
+          "description": "Collisions resolved by probing (linear/quadratic/double hashing).",
+          "inputs": [
+            "key_value_pairs",
+            "hash_function",
+            "probe=linear|quadratic|double"
+          ],
+          "outputs": [
+            "table state"
+          ],
+          "properties": {
+            "amortized": true
+          },
+          "complexity": {
+            "avg": "O(1) per op",
+            "worst": "O(n) per op",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Probe sequences across the table; load factor meter."
+          ],
+          "edge_cases": [
+            "High load factor",
+            "Primary clustering"
+          ],
+          "tags": [
+            "hash"
+          ]
+        },
+        {
+          "id": "consistent_hashing",
+          "name": "Consistent Hashing (Ring)",
+          "description": "Distributes keys on a hash ring for scalable sharding.",
+          "inputs": [
+            "nodes",
+            "replicas",
+            "hash_function"
+          ],
+          "outputs": [
+            "assignment mapping"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "lookup": "O(log n) with sorted ring",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Circle ring; show key-to-node mapping and rebalancing."
+          ],
+          "edge_cases": [
+            "Skewed distribution without replicas"
+          ],
+          "tags": [
+            "distributed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees & Balanced Trees",
+      "algorithms": [
+        {
+          "id": "bst_ops",
+          "name": "Binary Search Tree Ops",
+          "description": "Insert, delete, and search in a BST.",
+          "inputs": [
+            "keys"
+          ],
+          "outputs": [
+            "tree state"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "avg": "O(log n)",
+            "worst": "O(n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Highlight path; animate rotations for delete fixes."
+          ],
+          "edge_cases": [
+            "Degenerate chain"
+          ],
+          "tags": []
+        },
+        {
+          "id": "avl_tree",
+          "name": "AVL Tree",
+          "description": "Self-balancing BST with height-balance invariant.",
+          "inputs": [
+            "keys"
+          ],
+          "outputs": [
+            "balanced tree"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "search": "O(log n)",
+            "insert": "O(log n)",
+            "delete": "O(log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Node heights & balance factors; LL/LR/RL/RR rotations."
+          ],
+          "edge_cases": [
+            "Repeated values"
+          ],
+          "tags": [
+            "balanced"
+          ]
+        },
+        {
+          "id": "red_black_tree",
+          "name": "Red\u2013Black Tree",
+          "description": "Self-balancing BST with color properties.",
+          "inputs": [
+            "keys"
+          ],
+          "outputs": [
+            "balanced tree"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "ops": "O(log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Node colors; rotations and recoloring rules."
+          ],
+          "edge_cases": [
+            "Insert delete double-black cases"
+          ],
+          "tags": [
+            "balanced"
+          ]
+        },
+        {
+          "id": "splay_tree",
+          "name": "Splay Tree",
+          "description": "Self-adjusting tree with splay operations (zig/zig-zag/zig-zig).",
+          "inputs": [
+            "keys"
+          ],
+          "outputs": [
+            "tree state"
+          ],
+          "properties": {
+            "amortized": true
+          },
+          "complexity": {
+            "amortized_ops": "O(log n)",
+            "worst": "O(n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Animate splaying sequences."
+          ],
+          "edge_cases": [
+            "Access patterns showing working set"
+          ],
+          "tags": [
+            "amortized"
+          ]
+        },
+        {
+          "id": "b_tree",
+          "name": "B-Tree / B+Tree",
+          "description": "Multiway search trees optimized for disk/page access.",
+          "inputs": [
+            "order",
+            "keys"
+          ],
+          "outputs": [
+            "paged tree"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "ops": "O(log_m n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Node splits/merges; page capacity; B+ leaf chaining."
+          ],
+          "edge_cases": [
+            "Underflow handling"
+          ],
+          "tags": [
+            "database"
+          ]
+        },
+        {
+          "id": "heap_binary",
+          "name": "Binary Heap",
+          "description": "Heap operations: push, pop, heapify.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "heap state"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "push": "O(log n)",
+            "pop": "O(log n)",
+            "heapify": "O(n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Array-indexed binary tree; sift-up/down animations."
+          ],
+          "edge_cases": [
+            "Duplicate priorities"
+          ],
+          "tags": [
+            "heap"
+          ]
+        },
+        {
+          "id": "treap",
+          "name": "Treap",
+          "description": "BST by key, heap by random priority; rotations maintain both.",
+          "inputs": [
+            "keys",
+            "priorities=random"
+          ],
+          "outputs": [
+            "tree state"
+          ],
+          "properties": {
+            "randomized": true
+          },
+          "complexity": {
+            "expected_ops": "O(log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Show key vs. priority heaps; rotations upon insert/delete."
+          ],
+          "edge_cases": [
+            "Equal priorities"
+          ],
+          "tags": [
+            "randomized"
+          ]
+        },
+        {
+          "id": "trie",
+          "name": "Trie / Radix Trie",
+          "description": "Prefix tree for strings; radix/compressed versions merge single-child paths.",
+          "inputs": [
+            "strings"
+          ],
+          "outputs": [
+            "trie structure"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "insert/search": "O(L)",
+            "space": "O(alphabet * nodes)"
+          },
+          "visualization_hints": [
+            "Character-labeled edges; terminal markers; compression merges."
+          ],
+          "edge_cases": [
+            "Unicode handling"
+          ],
+          "tags": [
+            "string"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graph Algorithms",
+      "algorithms": [
+        {
+          "id": "bfs",
+          "name": "Breadth-First Search",
+          "description": "Layered traversal; shortest paths in unweighted graphs.",
+          "inputs": [
+            "graph",
+            "source"
+          ],
+          "outputs": [
+            "levels",
+            "parents"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Queue state; layers by color; tree edges vs. cross edges."
+          ],
+          "edge_cases": [
+            "Disconnected graphs"
+          ],
+          "tags": [
+            "traversal"
+          ]
+        },
+        {
+          "id": "dfs",
+          "name": "Depth-First Search",
+          "description": "Traversal exploring as far as possible along each branch.",
+          "inputs": [
+            "graph",
+            "source(optional)"
+          ],
+          "outputs": [
+            "discovery/finish times",
+            "parents"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Stack/recursion; timestamp intervals; edge types."
+          ],
+          "edge_cases": [
+            "Recursion depth"
+          ],
+          "tags": [
+            "traversal"
+          ]
+        },
+        {
+          "id": "topo_sort",
+          "name": "Topological Sort",
+          "description": "Linear ordering of DAG nodes; Kahn's algorithm or DFS postorder.",
+          "inputs": [
+            "DAG"
+          ],
+          "outputs": [
+            "ordering"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "In-degree counters; removing zero in-degree nodes."
+          ],
+          "edge_cases": [
+            "Cycle detection"
+          ],
+          "tags": []
+        },
+        {
+          "id": "scc_tarjan",
+          "name": "Strongly Connected Components (Tarjan)",
+          "description": "Single-pass DFS with lowlink values to find SCCs.",
+          "inputs": [
+            "directed graph"
+          ],
+          "outputs": [
+            "components"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Stack membership; lowlink vs. index; component popping."
+          ],
+          "edge_cases": [
+            "Multiple edges/self-loops"
+          ],
+          "tags": []
+        },
+        {
+          "id": "dijkstra",
+          "name": "Dijkstra",
+          "description": "Shortest paths with nonnegative weights using a priority queue.",
+          "inputs": [
+            "weighted graph (nonnegative)",
+            "source"
+          ],
+          "outputs": [
+            "distances",
+            "parents"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(E log V)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "PQ contents; relaxed edges; finalized set."
+          ],
+          "edge_cases": [
+            "Zero-weight edges",
+            "Disconnected vertices"
+          ],
+          "tags": [
+            "shortest_path"
+          ]
+        },
+        {
+          "id": "bellman_ford",
+          "name": "Bellman\u2013Ford",
+          "description": "Iterative relaxation allowing negative edges; detects negative cycles.",
+          "inputs": [
+            "weighted graph",
+            "source"
+          ],
+          "outputs": [
+            "distances",
+            "parents",
+            "negative_cycle?"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(VE)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Pass counter; highlight edges relaxed in each pass; cycle witness."
+          ],
+          "edge_cases": [
+            "Negative cycles"
+          ],
+          "tags": [
+            "shortest_path"
+          ]
+        },
+        {
+          "id": "floyd_warshall",
+          "name": "Floyd\u2013Warshall",
+          "description": "All-pairs shortest paths via DP over intermediate nodes.",
+          "inputs": [
+            "weighted graph (matrix)"
+          ],
+          "outputs": [
+            "distance matrix",
+            "next matrix"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V^3)",
+            "space": "O(V^2)"
+          },
+          "visualization_hints": [
+            "Triple loop indices; matrix heatmap updates."
+          ],
+          "edge_cases": [
+            "Self-loops",
+            "Disconnected nodes"
+          ],
+          "tags": [
+            "all_pairs"
+          ]
+        },
+        {
+          "id": "johnson",
+          "name": "Johnson\u2019s Algorithm",
+          "description": "Reweights edges using Bellman\u2013Ford then runs Dijkstra from each node.",
+          "inputs": [
+            "sparse weighted graph"
+          ],
+          "outputs": [
+            "all-pairs shortest paths"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(VE log V)",
+            "space": "O(V+E)"
+          },
+          "visualization_hints": [
+            "Potential function h(v) and reweighted edges."
+          ],
+          "edge_cases": [
+            "Negative edges but no negative cycles"
+          ],
+          "tags": [
+            "all_pairs"
+          ]
+        },
+        {
+          "id": "mst_kruskal",
+          "name": "Minimum Spanning Tree (Kruskal)",
+          "description": "Sort edges by weight and add if endpoints are in different sets.",
+          "inputs": [
+            "undirected weighted graph"
+          ],
+          "outputs": [
+            "MST edges"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(E log E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Union-Find parent pointers; forest merging; cycles avoided."
+          ],
+          "edge_cases": [
+            "Multiple equal-weight MSTs"
+          ],
+          "tags": [
+            "mst"
+          ]
+        },
+        {
+          "id": "mst_prim",
+          "name": "Minimum Spanning Tree (Prim)",
+          "description": "Grows MST from a start node using a priority queue of cut edges.",
+          "inputs": [
+            "undirected weighted graph",
+            "start"
+          ],
+          "outputs": [
+            "MST edges"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(E log V)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Cut edges highlighted; PQ of candidate edges."
+          ],
+          "edge_cases": [
+            "Disconnected graphs (outputs forest)"
+          ],
+          "tags": [
+            "mst"
+          ]
+        },
+        {
+          "id": "max_flow_dinic",
+          "name": "Maximum Flow (Dinic)",
+          "description": "Level graph + blocking flows for faster max flow.",
+          "inputs": [
+            "directed capacity graph",
+            "source",
+            "sink"
+          ],
+          "outputs": [
+            "max flow value",
+            "flow assignment",
+            "min cut"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(E V^2) general; faster on unit/capacity graphs",
+            "space": "O(E)"
+          },
+          "visualization_hints": [
+            "Residual edges; level graph layers; augmenting paths."
+          ],
+          "edge_cases": [
+            "Multiple parallel edges",
+            "Zero-capacity edges"
+          ],
+          "tags": [
+            "flow"
+          ]
+        },
+        {
+          "id": "push_relabel",
+          "name": "Maximum Flow (Push\u2013Relabel)",
+          "description": "Preflow with node heights; pushes and relabels to reach max flow.",
+          "inputs": [
+            "directed capacity graph",
+            "source",
+            "sink"
+          ],
+          "outputs": [
+            "max flow",
+            "min cut"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V^3) generic",
+            "space": "O(E)"
+          },
+          "visualization_hints": [
+            "Node heights; excess values; push/relabel operations."
+          ],
+          "edge_cases": [
+            "Gap heuristic demo"
+          ],
+          "tags": [
+            "flow"
+          ]
+        },
+        {
+          "id": "bipartite_matching",
+          "name": "Hopcroft\u2013Karp (Bipartite Matching)",
+          "description": "Finds maximum matching using BFS layers and DFS blocking paths.",
+          "inputs": [
+            "bipartite graph"
+          ],
+          "outputs": [
+            "matching"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(E sqrt(V))",
+            "space": "O(V+E)"
+          },
+          "visualization_hints": [
+            "Alternating paths; BFS layers; matched/unmatched edges."
+          ],
+          "edge_cases": [
+            "Multiple max matchings"
+          ],
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "hungarian",
+          "name": "Hungarian Algorithm (Assignment)",
+          "description": "Optimizes assignment cost on bipartite weighted graphs.",
+          "inputs": [
+            "cost matrix"
+          ],
+          "outputs": [
+            "optimal assignment"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n^3)",
+            "space": "O(n^2)"
+          },
+          "visualization_hints": [
+            "Matrix reductions; cover lines; alternating paths in zero graph."
+          ],
+          "edge_cases": [
+            "Rectangular matrices (pad)"
+          ],
+          "tags": [
+            "matching",
+            "optimization"
+          ]
+        },
+        {
+          "id": "bridges_articulation",
+          "name": "Bridges & Articulation Points",
+          "description": "DFS lowlink to find critical edges and vertices.",
+          "inputs": [
+            "undirected graph"
+          ],
+          "outputs": [
+            "bridges",
+            "articulation_points"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Discovery times and low values; highlight critical edges."
+          ],
+          "edge_cases": [
+            "Multi-edges"
+          ],
+          "tags": []
+        },
+        {
+          "id": "lca_binary_lifting",
+          "name": "Lowest Common Ancestor (Binary Lifting)",
+          "description": "Precompute ancestors at powers of two for fast LCA queries.",
+          "inputs": [
+            "rooted tree"
+          ],
+          "outputs": [
+            "LCA(u,v) queries"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "preprocess": "O(n log n)",
+            "query": "O(log n)",
+            "space": "O(n log n)"
+          },
+          "visualization_hints": [
+            "Jump table; lifting steps from nodes to align depths."
+          ],
+          "edge_cases": [
+            "Skewed trees"
+          ],
+          "tags": [
+            "tree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "String Algorithms",
+      "algorithms": [
+        {
+          "id": "kmp",
+          "name": "Knuth\u2013Morris\u2013Pratt",
+          "description": "Substring search using prefix-function (\u03c0) to avoid rechecks.",
+          "inputs": [
+            "text",
+            "pattern"
+          ],
+          "outputs": [
+            "match indices"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n+m)",
+            "space": "O(m)"
+          },
+          "visualization_hints": [
+            "Build \u03c0 table; show fallback jumps during search."
+          ],
+          "edge_cases": [
+            "Repeated patterns"
+          ],
+          "tags": [
+            "search"
+          ]
+        },
+        {
+          "id": "z_algo",
+          "name": "Z-Algorithm",
+          "description": "Computes Z-array for pattern matching and string properties.",
+          "inputs": [
+            "string"
+          ],
+          "outputs": [
+            "Z values"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Z-box [L,R]; mirror computations."
+          ],
+          "edge_cases": [
+            "All same character"
+          ],
+          "tags": [
+            "search"
+          ]
+        },
+        {
+          "id": "rabin_karp",
+          "name": "Rabin\u2013Karp",
+          "description": "Rolling hash for multiple pattern or single pattern matching.",
+          "inputs": [
+            "text",
+            "pattern(s)",
+            "mod",
+            "base"
+          ],
+          "outputs": [
+            "match indices (verified)"
+          ],
+          "properties": {
+            "randomized": true
+          },
+          "complexity": {
+            "expected_time": "O(n+m)",
+            "worst": "O(nm)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Hash window slide; collisions highlighted then verified."
+          ],
+          "edge_cases": [
+            "Hash overflow"
+          ],
+          "tags": [
+            "search",
+            "hash"
+          ]
+        },
+        {
+          "id": "aho_corasick",
+          "name": "Aho\u2013Corasick",
+          "description": "Automaton for multi-pattern search with failure links.",
+          "inputs": [
+            "patterns",
+            "text"
+          ],
+          "outputs": [
+            "pattern occurrences"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "build": "O(sum|p|)",
+            "query": "O(n + outputs)",
+            "space": "O(total nodes)"
+          },
+          "visualization_hints": [
+            "Trie with failure/output links; active state during scan."
+          ],
+          "edge_cases": [
+            "Overlapping matches"
+          ],
+          "tags": [
+            "automaton"
+          ]
+        },
+        {
+          "id": "edit_distance",
+          "name": "Edit Distance (Levenshtein)",
+          "description": "Minimum edits to convert one string into another.",
+          "inputs": [
+            "string a",
+            "string b",
+            "costs(optional)"
+          ],
+          "outputs": [
+            "distance",
+            "alignment"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(nm)",
+            "space": "O(min(n,m)) with Hirschberg"
+          },
+          "visualization_hints": [
+            "DP grid heatmap; backpointer path reconstruction."
+          ],
+          "edge_cases": [
+            "Different costs",
+            "Empty strings"
+          ],
+          "tags": [
+            "dp"
+          ]
+        },
+        {
+          "id": "lcs",
+          "name": "Longest Common Subsequence",
+          "description": "Finds a longest subsequence common to both strings.",
+          "inputs": [
+            "string a",
+            "string b"
+          ],
+          "outputs": [
+            "LCS length/sequence"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(nm)",
+            "space": "O(min(n,m)) (Hirschberg)"
+          },
+          "visualization_hints": [
+            "DP matrix; backtrack arrows forming the LCS."
+          ],
+          "edge_cases": [
+            "Many equal-length solutions"
+          ],
+          "tags": [
+            "dp"
+          ]
+        },
+        {
+          "id": "suffix_array_lcp",
+          "name": "Suffix Array + LCP",
+          "description": "Sort suffixes and compute adjacent LCP for fast substring queries.",
+          "inputs": [
+            "string"
+          ],
+          "outputs": [
+            "suffix array",
+            "LCP array"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "build": "O(n log n) (prefix-doubling)",
+            "lcp": "O(n) (Kasai)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Suffix ranks per round; LCP bars between neighbors."
+          ],
+          "edge_cases": [
+            "Sentinel handling"
+          ],
+          "tags": [
+            "index"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "Computational Geometry",
+      "algorithms": [
+        {
+          "id": "convex_hull_monotone",
+          "name": "Convex Hull (Monotone Chain)",
+          "description": "Builds lower and upper hull in O(n log n).",
+          "inputs": [
+            "points"
+          ],
+          "outputs": [
+            "hull polygon"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Sorted points; stack of candidate points; left-turn test."
+          ],
+          "edge_cases": [
+            "Collinear points"
+          ],
+          "tags": []
+        },
+        {
+          "id": "closest_pair",
+          "name": "Closest Pair (Divide & Conquer)",
+          "description": "Split points, solve recursively, check strip around median.",
+          "inputs": [
+            "points"
+          ],
+          "outputs": [
+            "closest pair",
+            "distance"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Median line; strip; candidate comparisons."
+          ],
+          "edge_cases": [
+            "Duplicate points"
+          ],
+          "tags": []
+        },
+        {
+          "id": "line_sweep_intersections",
+          "name": "Line Sweep for Segment Intersections",
+          "description": "Sweeps a vertical line, maintaining an ordered set of active segments.",
+          "inputs": [
+            "segments"
+          ],
+          "outputs": [
+            "intersection points"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O((n+k) log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Sweepline; event queue; active set reorders at intersections."
+          ],
+          "edge_cases": [
+            "Overlapping/collinear segments"
+          ],
+          "tags": []
+        },
+        {
+          "id": "point_in_polygon",
+          "name": "Point in Polygon",
+          "description": "Ray casting or winding number to test containment.",
+          "inputs": [
+            "polygon",
+            "point"
+          ],
+          "outputs": [
+            "inside|outside|boundary"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Ray crossings or angle accumulation visualized."
+          ],
+          "edge_cases": [
+            "Points on edges/vertices"
+          ],
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "dp_classics",
+      "title": "Dynamic Programming Classics",
+      "algorithms": [
+        {
+          "id": "knapsack_01",
+          "name": "0/1 Knapsack",
+          "description": "Select items to maximize value without exceeding capacity.",
+          "inputs": [
+            "weights",
+            "values",
+            "capacity"
+          ],
+          "outputs": [
+            "max value",
+            "chosen items"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(nW)",
+            "space": "O(W) optimized"
+          },
+          "visualization_hints": [
+            "DP table; choice arrows; rolling array demo."
+          ],
+          "edge_cases": [
+            "Large capacity vs. item weights"
+          ],
+          "tags": [
+            "dp"
+          ]
+        },
+        {
+          "id": "coin_change",
+          "name": "Coin Change (Min Coins & Ways)",
+          "description": "Min number of coins for a sum or count ways to make a sum.",
+          "inputs": [
+            "coins",
+            "target"
+          ],
+          "outputs": [
+            "min_coins or ways"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n*target)",
+            "space": "O(target)"
+          },
+          "visualization_hints": [
+            "1D DP bar; order of iteration matters demo."
+          ],
+          "edge_cases": [
+            "Unreachable sums"
+          ],
+          "tags": [
+            "dp"
+          ]
+        },
+        {
+          "id": "matrix_chain",
+          "name": "Matrix Chain Multiplication",
+          "description": "Optimal parenthesization to minimize scalar multiplications.",
+          "inputs": [
+            "dimensions p0..pn"
+          ],
+          "outputs": [
+            "min cost",
+            "parenthesization"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n^3)",
+            "space": "O(n^2)"
+          },
+          "visualization_hints": [
+            "DP table along chain length; split positions."
+          ],
+          "edge_cases": [
+            "Equal dimensions"
+          ],
+          "tags": [
+            "dp"
+          ]
+        },
+        {
+          "id": "lis",
+          "name": "Longest Increasing Subsequence (n log n)",
+          "description": "Patience sorting with tails array and predecessors.",
+          "inputs": [
+            "array<number>"
+          ],
+          "outputs": [
+            "LIS length",
+            "one LIS"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Pile tops (tails array); predecessor links reconstruction."
+          ],
+          "edge_cases": [
+            "Non-strict vs. strict"
+          ],
+          "tags": [
+            "dp",
+            "greedy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number_theory",
+      "title": "Number Theory & Algebra",
+      "algorithms": [
+        {
+          "id": "gcd",
+          "name": "GCD / Extended GCD",
+          "description": "Euclidean algorithm; extended version finds B\u00e9zout coefficients.",
+          "inputs": [
+            "a",
+            "b"
+          ],
+          "outputs": [
+            "gcd",
+            "x",
+            "y such that ax + by = gcd"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(log min(a,b))",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Remainder steps; back-substitution tree."
+          ],
+          "edge_cases": [
+            "Zero inputs"
+          ],
+          "tags": []
+        },
+        {
+          "id": "mod_exp",
+          "name": "Modular Exponentiation (Fast Power)",
+          "description": "Exponentiation by squaring under modulus.",
+          "inputs": [
+            "base",
+            "exp",
+            "mod"
+          ],
+          "outputs": [
+            "result"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(log exp)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Bits of exponent; square/multiply timeline."
+          ],
+          "edge_cases": [
+            "Large modulus"
+          ],
+          "tags": []
+        },
+        {
+          "id": "sieve",
+          "name": "Sieve of Eratosthenes",
+          "description": "Marks multiples to generate primes up to N.",
+          "inputs": [
+            "N"
+          ],
+          "outputs": [
+            "primes <= N"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(N log log N)",
+            "space": "O(N)"
+          },
+          "visualization_hints": [
+            "Cross out multiples layer by layer."
+          ],
+          "edge_cases": [
+            "N small"
+          ],
+          "tags": []
+        },
+        {
+          "id": "fft",
+          "name": "FFT (Cooley\u2013Tukey)",
+          "description": "Divide-and-conquer DFT using butterfly operations.",
+          "inputs": [
+            "complex array length power of two"
+          ],
+          "outputs": [
+            "DFT coefficients"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Butterfly diagrams; bit-reversal permutation."
+          ],
+          "edge_cases": [
+            "Non power-of-two (pad)"
+          ],
+          "tags": [
+            "signal_processing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compression_coding",
+      "title": "Compression & Coding",
+      "algorithms": [
+        {
+          "id": "huffman",
+          "name": "Huffman Coding",
+          "description": "Prefix-free codes via greedy merging of lowest-frequency nodes.",
+          "inputs": [
+            "symbol frequencies"
+          ],
+          "outputs": [
+            "code map",
+            "encoded bitstream"
+          ],
+          "properties": {
+            "deterministic": true,
+            "optimal_prefix_code": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Priority queue merges; code assignment along tree paths."
+          ],
+          "edge_cases": [
+            "Single symbol"
+          ],
+          "tags": [
+            "greedy"
+          ]
+        },
+        {
+          "id": "arithmetic_coding",
+          "name": "Arithmetic Coding (Concept)",
+          "description": "Encodes message as a subinterval of [0,1).",
+          "inputs": [
+            "symbol probabilities",
+            "message"
+          ],
+          "outputs": [
+            "interval",
+            "bitstream"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Interval zoom-in; running low/high bounds."
+          ],
+          "edge_cases": [
+            "Underflow/renormalization"
+          ],
+          "tags": []
+        },
+        {
+          "id": "lz77",
+          "name": "LZ77 (Concept)",
+          "description": "Sliding window back-references to previous substrings.",
+          "inputs": [
+            "text",
+            "window_size"
+          ],
+          "outputs": [
+            "triples (offset,length,next)"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n) practical",
+            "space": "O(window)"
+          },
+          "visualization_hints": [
+            "Window and lookahead; matches as arrows."
+          ],
+          "edge_cases": [
+            "Long repeats exceeding window"
+          ],
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "automata_parsing",
+      "title": "Automata, Parsing, Regex",
+      "algorithms": [
+        {
+          "id": "nfa_dfa",
+          "name": "NFA to DFA (Subset Construction)",
+          "description": "Builds a DFA equivalent to an NFA by subset states.",
+          "inputs": [
+            "NFA"
+          ],
+          "outputs": [
+            "DFA"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(2^n) worst",
+            "space": "O(2^n)"
+          },
+          "visualization_hints": [
+            "\u03b5-closure clouds; subset nodes; transition highlighting."
+          ],
+          "edge_cases": [
+            "Many \u03b5-transitions"
+          ],
+          "tags": [
+            "automata"
+          ]
+        },
+        {
+          "id": "dfa_minimization",
+          "name": "DFA Minimization (Hopcroft)",
+          "description": "Partitions states into equivalence classes to minimize DFA.",
+          "inputs": [
+            "DFA"
+          ],
+          "outputs": [
+            "minimal DFA"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Refining partitions; merge states animation."
+          ],
+          "edge_cases": [
+            "Unreachable states"
+          ],
+          "tags": [
+            "automata"
+          ]
+        },
+        {
+          "id": "cyk",
+          "name": "CYK Parsing",
+          "description": "Bottom-up parsing for CFGs in CNF.",
+          "inputs": [
+            "grammar (CNF)",
+            "string"
+          ],
+          "outputs": [
+            "parse table",
+            "derivation"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n^3)",
+            "space": "O(n^2)"
+          },
+          "visualization_hints": [
+            "Triangular DP table; cell derivations."
+          ],
+          "edge_cases": [
+            "Ambiguous grammars"
+          ],
+          "tags": [
+            "parsing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greedy_scheduling",
+      "title": "Greedy & Scheduling",
+      "algorithms": [
+        {
+          "id": "interval_scheduling",
+          "name": "Interval Scheduling (Max Non-overlap)",
+          "description": "Pick maximum compatible intervals by earliest finish time.",
+          "inputs": [
+            "intervals"
+          ],
+          "outputs": [
+            "selected intervals"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(1)"
+          },
+          "visualization_hints": [
+            "Timeline; choosing intervals; discarded ones faded."
+          ],
+          "edge_cases": [
+            "Equal finish times"
+          ],
+          "tags": [
+            "greedy"
+          ]
+        },
+        {
+          "id": "interval_partitioning",
+          "name": "Interval Partitioning",
+          "description": "Min number of resources to schedule all intervals.",
+          "inputs": [
+            "intervals"
+          ],
+          "outputs": [
+            "resource assignment"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Resource lanes; heap of current finishes."
+          ],
+          "edge_cases": [
+            "Dense overlaps"
+          ],
+          "tags": [
+            "greedy"
+          ]
+        },
+        {
+          "id": "job_sequencing_deadline",
+          "name": "Job Sequencing with Deadlines",
+          "description": "Maximize profit with deadlines and unit durations.",
+          "inputs": [
+            "jobs (profit, deadline)"
+          ],
+          "outputs": [
+            "schedule",
+            "profit"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(n log n) with DSU",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Disjoint set of slots; placing jobs backward."
+          ],
+          "edge_cases": [
+            "Ties by profit"
+          ],
+          "tags": [
+            "greedy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking & Constraint",
+      "algorithms": [
+        {
+          "id": "n_queens",
+          "name": "N-Queens",
+          "description": "Place N queens on an N\u00d7N board so none attack each other.",
+          "inputs": [
+            "N"
+          ],
+          "outputs": [
+            "solutions"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(N!) backtracking",
+            "space": "O(N)"
+          },
+          "visualization_hints": [
+            "Row-by-row placement; attack maps; backtrack highlights."
+          ],
+          "edge_cases": [
+            "No solutions for N=2,3"
+          ],
+          "tags": [
+            "constraint"
+          ]
+        },
+        {
+          "id": "sudoku_solver",
+          "name": "Sudoku Solver (Backtracking + Heuristics)",
+          "description": "DFS with constraint propagation (MRV, forward checking).",
+          "inputs": [
+            "grid 9x9"
+          ],
+          "outputs": [
+            "solved grid"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "Exponential worst-case",
+            "space": "O(81)"
+          },
+          "visualization_hints": [
+            "Candidate sets; chosen cell; propagation waves."
+          ],
+          "edge_cases": [
+            "Multiple solutions"
+          ],
+          "tags": [
+            "constraint"
+          ]
+        },
+        {
+          "id": "maze_generation",
+          "name": "Maze Generation (DFS/Prim/Kruskal)",
+          "description": "Generates perfect mazes using graph algorithms.",
+          "inputs": [
+            "grid size",
+            "algorithm"
+          ],
+          "outputs": [
+            "maze"
+          ],
+          "properties": {
+            "deterministic": false
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V)"
+          },
+          "visualization_hints": [
+            "Wall carving animations; frontier sets."
+          ],
+          "edge_cases": [
+            "Different algorithms produce different styles"
+          ],
+          "tags": [
+            "randomized"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prob_streaming",
+      "title": "Probabilistic & Streaming",
+      "algorithms": [
+        {
+          "id": "bloom_filter",
+          "name": "Bloom Filter",
+          "description": "Probabilistic set with false positives using bit array and k hashes.",
+          "inputs": [
+            "bit_array_size m",
+            "hash_functions k"
+          ],
+          "outputs": [
+            "contains?(x) with FP"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "insert/query": "O(k)",
+            "space": "O(m)"
+          },
+          "visualization_hints": [
+            "Bit array flips; overlapping hash positions; FP probability slider."
+          ],
+          "edge_cases": [
+            "High load increases FP"
+          ],
+          "tags": [
+            "probabilistic"
+          ]
+        },
+        {
+          "id": "count_min_sketch",
+          "name": "Count\u2013Min Sketch",
+          "description": "Approximate frequency counts via multiple hash rows.",
+          "inputs": [
+            "width w",
+            "depth d"
+          ],
+          "outputs": [
+            "freq estimates"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "update/query": "O(d)",
+            "space": "O(wd)"
+          },
+          "visualization_hints": [
+            "Rows of counters; min across rows."
+          ],
+          "edge_cases": [
+            "Heavy collisions"
+          ],
+          "tags": [
+            "probabilistic",
+            "streaming"
+          ]
+        },
+        {
+          "id": "reservoir_sampling",
+          "name": "Reservoir Sampling",
+          "description": "Uniform sample of k items from a stream of unknown length.",
+          "inputs": [
+            "k"
+          ],
+          "outputs": [
+            "sample of size k"
+          ],
+          "properties": {
+            "randomized": true
+          },
+          "complexity": {
+            "time": "O(n)",
+            "space": "O(k)"
+          },
+          "visualization_hints": [
+            "Evolving reservoir; acceptance probability over time."
+          ],
+          "edge_cases": [
+            "k >= n"
+          ],
+          "tags": [
+            "randomized",
+            "streaming"
+          ]
+        },
+        {
+          "id": "pagerank",
+          "name": "PageRank (Power Iteration)",
+          "description": "Computes stationary distribution of random surfer model.",
+          "inputs": [
+            "graph",
+            "damping"
+          ],
+          "outputs": [
+            "rank vector"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "per_iter": "O(E)",
+            "iters": "until convergence"
+          },
+          "visualization_hints": [
+            "Probability mass flow; convergence plot."
+          ],
+          "edge_cases": [
+            "Dangling nodes (teleport fix)"
+          ],
+          "tags": [
+            "markov"
+          ]
+        },
+        {
+          "id": "skip_list",
+          "name": "Skip List",
+          "description": "Probabilistic balanced structure using layered linked lists.",
+          "inputs": [
+            "p (promotion probability)"
+          ],
+          "outputs": [
+            "ordered set/map"
+          ],
+          "properties": {
+            "randomized": true
+          },
+          "complexity": {
+            "expected_ops": "O(log n)",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Level towers; search hops; insert promotions."
+          ],
+          "edge_cases": [
+            "p choice affects height"
+          ],
+          "tags": [
+            "randomized"
+          ]
+        },
+        {
+          "id": "lru_cache",
+          "name": "LRU Cache (LinkedHashMap)",
+          "description": "Evicts least recently used items.",
+          "inputs": [
+            "capacity"
+          ],
+          "outputs": [
+            "cache state"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "get/put": "O(1)",
+            "space": "O(capacity)"
+          },
+          "visualization_hints": [
+            "Doubly linked list order; hash map; evictions highlighted."
+          ],
+          "edge_cases": [
+            "Capacity 0/1"
+          ],
+          "tags": [
+            "cache"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concurrency_systems",
+      "title": "Concurrency & Systems (Conceptual)",
+      "algorithms": [
+        {
+          "id": "dining_philosophers",
+          "name": "Dining Philosophers",
+          "description": "Synchronization problem illustrating deadlock and starvation.",
+          "inputs": [
+            "philosophers",
+            "policies (e.g., odd first, resource hierarchy)"
+          ],
+          "outputs": [
+            "states over time"
+          ],
+          "properties": {
+            "deterministic": false
+          },
+          "complexity": {
+            "time": "simulation-based",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "State colors (thinking/eating/hungry); forks as resources."
+          ],
+          "edge_cases": [
+            "Deadlock vs. avoidance strategies"
+          ],
+          "tags": [
+            "concurrency"
+          ]
+        },
+        {
+          "id": "producer_consumer",
+          "name": "Producer\u2013Consumer (Bounded Buffer)",
+          "description": "Coordination using mutex+condition variables or semaphores.",
+          "inputs": [
+            "buffer_size",
+            "producer_rate",
+            "consumer_rate"
+          ],
+          "outputs": [
+            "throughput",
+            "wait times"
+          ],
+          "properties": {
+            "deterministic": false
+          },
+          "complexity": {
+            "time": "simulation-based",
+            "space": "O(n)"
+          },
+          "visualization_hints": [
+            "Buffer fill meter; waiting threads; wakeups."
+          ],
+          "edge_cases": [
+            "Thundering herd"
+          ],
+          "tags": [
+            "concurrency"
+          ]
+        },
+        {
+          "id": "deadlock_detection",
+          "name": "Deadlock Detection (Wait-For Graph)",
+          "description": "Detect cycles indicating deadlock among processes/resources.",
+          "inputs": [
+            "allocations",
+            "requests"
+          ],
+          "outputs": [
+            "deadlock components"
+          ],
+          "properties": {
+            "deterministic": true
+          },
+          "complexity": {
+            "time": "O(V+E)",
+            "space": "O(V+E)"
+          },
+          "visualization_hints": [
+            "Graph cycles; resource allocation edges."
+          ],
+          "edge_cases": [
+            "Phantom deadlocks"
+          ],
+          "tags": [
+            "concurrency"
+          ]
+        }
+      ]
+    }
+  ]
+}
